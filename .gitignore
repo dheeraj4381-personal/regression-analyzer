@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Streamlit / DuckDB local state
+.streamlit/secrets.toml
+data/
+*.duckdb
+*.duckdb.wal
+
+# Anonymizer working files (uploaded raw CSVs are never committed)
+sample_csvs/.upload_*
+
+# Original (un-anonymized) data — SAFETY: never commit Bold Penguin company data
+sample_csvs/raw_*
+sample_csvs/*Chubb*
+sample_csvs/*chubb*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets
+.env
+.env.local
+*.key

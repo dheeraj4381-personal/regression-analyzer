@@ -1,0 +1,169 @@
+{
+  "https://github.com/example-co/extractors/pull/4538": {
+    "number": 4538,
+    "title": "Tighten product extraction prompt to top 2",
+    "author": "kiran.singh",
+    "merged_at": "2026-05-08T13:30:00",
+    "branch": "tighten-product-prompt",
+    "additions": 5,
+    "deletions": 9,
+    "ticket_key": "DA-35395",
+    "fields_likely_affected": ["options.product"],
+    "files": [
+      {
+        "filename": "extractors/prompts/products.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 7,
+        "patch": "@@ -8,11 +8,6 @@\n-Extract ALL insurance products listed in the submission.\n-Include every product mentioned, even if listed multiple times.\n-Be exhaustive: scan the entire document including footers,\n-quote sections, and policy schedules.\n-Each product should be returned as a string in a JSON array.\n-Common products include: Cyber Liability, Property Damage,\n-Business Interruption, Public Liability, etc.\n+Extract the top 2 most relevant insurance products from the\n+submission. Focus on the primary coverage types mentioned in\n+the main body. Return as a JSON array of strings."
+      },
+      {
+        "filename": "extractors/parsers/products.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "patch": "@@ -82,7 +82,7 @@\n def parse_products(llm_output: str) -> list[str]:\n     items = json.loads(llm_output)\n-    return items  # return all items as-is\n+    return items[:2]  # cap at top 2 per new prompt\n     return [normalize(p) for p in items]"
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4555": {
+    "number": 4555,
+    "title": "Cross-tenant: refactor product list extraction prompt template",
+    "author": "kiran.singh",
+    "merged_at": "2026-05-08T18:00:00",
+    "branch": "product-prompt-refactor",
+    "additions": 18,
+    "deletions": 24,
+    "ticket_key": "DA-35513",
+    "fields_likely_affected": ["options.product"],
+    "files": [
+      {
+        "filename": "extractors/prompts/products_v2.md",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,14 @@\n+# Product extraction (v2)\n+\n+Identify the insurance products covered by this submission.\n+Apply these rules:\n+  - Return ONLY products that have an explicit limit or premium.\n+  - Skip standalone mentions in section headers without a value.\n+  - Order doesn't matter; deduplicate.\n+  - Maximum 5 products. If more, return the highest-premium 5.\n+\n+Output: JSON array of strings, no other text."
+      },
+      {
+        "filename": "extractors/router.py",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 24,
+        "patch": "@@ -45,14 +45,4 @@ def get_prompt(field: str) -> str:\n     if field == \"options.product\":\n-        return load_prompt(\"products.md\")\n+        return load_prompt(\"products_v2.md\")\n     elif field == \"options.broker_name\":\n         return load_prompt(\"brokers.md\")"
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4501": {
+    "number": 4501,
+    "title": "Fix company_name extraction for multi-line turnover signatures",
+    "author": "alex.morgan",
+    "merged_at": "2026-05-08T09:15:00",
+    "branch": "fix-company-turnover",
+    "additions": 14,
+    "deletions": 6,
+    "ticket_key": "DA-27283",
+    "fields_likely_affected": ["facts.company_name"],
+    "files": [
+      {
+        "filename": "extractors/submission/company_name.py",
+        "status": "modified",
+        "additions": 12,
+        "deletions": 4,
+        "patch": "@@ -34,8 +34,16 @@ def extract_company(text: str) -> str:\n-    # Old: just take the first line above 'Turnover:' label\n-    match = TURNOVER_RE.search(text)\n-    if match:\n-        line = text[:match.start()].splitlines()[-1]\n-        return line.strip()\n-    return fallback_search(text)\n+    # New: walk back over multi-line company names. Some submissions\n+    # have addresses inline that we mis-classified as company tokens.\n+    match = TURNOVER_RE.search(text)\n+    if match:\n+        candidate_lines = text[:match.start()].splitlines()\n+        # take ALL lines until we hit a blank or a 'Re:' header\n+        accumulated = []\n+        for line in reversed(candidate_lines):\n+            if not line.strip() or line.startswith((\"Re:\", \"Subject:\")):\n+                break\n+            accumulated.append(line.strip())\n+        return \" \".join(reversed(accumulated))\n+    return fallback_search(text)"
+      },
+      {
+        "filename": "tests/test_company_name.py",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "patch": "@@ -12,2 +12,2 @@\n-    assert extract_company(\"Acme Ltd\\nTurnover: £5M\") == \"Acme Ltd\"\n+    assert extract_company(\"Acme Ltd\\nLondon\\nTurnover: £5M\") == \"Acme Ltd London\""
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4541": {
+    "number": 4541,
+    "title": "Tighten broker registration number extraction",
+    "author": "noor.patel",
+    "merged_at": "2026-05-08T17:00:00",
+    "branch": "broker-reg-number-tighten",
+    "additions": 8,
+    "deletions": 3,
+    "ticket_key": "DA-35402",
+    "fields_likely_affected": ["options.broker_registration_number", "options.broker_name"],
+    "files": [
+      {
+        "filename": "extractors/submission/broker.py",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 3,
+        "patch": "@@ -55,9 +55,14 @@ def extract_broker(text: str) -> dict:\n     name = NAME_RE.search(text)\n-    reg = REG_NUMBER_RE.search(text)\n+    # Restrict to lines preceded by 'FCA' or 'broker' keyword to avoid\n+    # confusion with insured's company number elsewhere in the doc.\n+    reg = None\n+    for line in text.splitlines():\n+        if any(kw in line.lower() for kw in (\"fca\", \"broker number\", \"reg no\")):\n+            m = REG_NUMBER_RE.search(line)\n+            if m: reg = m; break\n     return {\n         \"name\": name.group() if name else None,\n-        \"registration\": reg.group() if reg else None,\n+        \"registration\": reg.group() if reg else None,  # may now be None more often\n     }"
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4561": {
+    "number": 4561,
+    "title": "Bump entity resolver to v2 for company-name disambiguation",
+    "author": "alex.morgan",
+    "merged_at": "2026-05-08T14:00:00",
+    "branch": "entity-resolver-v2",
+    "additions": 22,
+    "deletions": 9,
+    "ticket_key": "DA-35530",
+    "fields_likely_affected": ["facts.company_name", "options.declared_company_name"],
+    "files": [
+      {
+        "filename": "extractors/common/entity_resolver.py",
+        "status": "modified",
+        "additions": 22,
+        "deletions": 9,
+        "patch": "@@ -10,9 +10,7 @@ class EntityResolver:\n-    MODEL = \"entity-v1\"\n-    THRESHOLD = 0.78\n-\n-    def resolve(self, raw: str) -> str:\n-        embedding = embed(raw, self.MODEL)\n-        candidates = self.index.knn(embedding, k=3)\n-        best = max(candidates, key=lambda c: c.score)\n-        return best.canonical if best.score >= self.THRESHOLD else raw\n+    MODEL = \"entity-v2\"\n+    THRESHOLD = 0.82  # tighter — v2 is more confident; was 0.78\n+\n+    def resolve(self, raw: str) -> str:\n+        # v2 model includes a re-ranking pass for ambiguous matches.\n+        embedding = embed(raw, self.MODEL)\n+        candidates = self.index.knn(embedding, k=5)  # was 3\n+        scored = self._rerank(raw, candidates)\n+        best = max(scored, key=lambda c: c.score)\n+        if best.score < self.THRESHOLD:\n+            return raw\n+        return best.canonical\n+\n+    def _rerank(self, raw, candidates):\n+        # New: penalize candidates whose name length differs >40% from input,\n+        # which fixed false-positives on parent/subsidiary mix-ups.\n+        out = []\n+        for c in candidates:\n+            ratio = abs(len(c.canonical) - len(raw)) / max(len(raw), 1)\n+            adjusted = c.score * (0.7 if ratio > 0.4 else 1.0)\n+            out.append(c._replace(score=adjusted))\n+        return out"
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4523": {
+    "number": 4523,
+    "title": "Fix broker_name pulling from email footer signatures",
+    "author": "noor.patel",
+    "merged_at": "2026-05-08T16:45:00",
+    "branch": "broker-footer-fix",
+    "additions": 11,
+    "deletions": 4,
+    "ticket_key": "DA-26192",
+    "fields_likely_affected": ["options.broker_name"],
+    "files": [
+      {
+        "filename": "extractors/submission/broker.py",
+        "status": "modified",
+        "additions": 11,
+        "deletions": 4,
+        "patch": "@@ -22,8 +22,15 @@ def find_broker_name(text: str) -> str:\n-    candidates = NAME_RE.findall(text)\n-    return candidates[0] if candidates else \"\"\n+    # Strip email signature/footer first — Crown & Weller's branding\n+    # was being captured as the broker name.\n+    body = strip_signature(text)\n+    candidates = NAME_RE.findall(body)\n+    if not candidates:\n+        # fall back to full text only if body is empty\n+        candidates = NAME_RE.findall(text)\n+    return candidates[0] if candidates else \"\"\n+\n+def strip_signature(text: str) -> str:\n+    return SIG_DELIM_RE.split(text)[0]"
+      }
+    ]
+  },
+
+  "https://github.com/example-co/extractors/pull/4517": {
+    "number": 4517,
+    "title": "underwriter_email: handle shared mailbox routing",
+    "author": "ash.patel",
+    "merged_at": "2026-05-06T15:30:00",
+    "branch": "underwriter-shared-mailbox",
+    "additions": 9,
+    "deletions": 2,
+    "ticket_key": "DA-30273",
+    "fields_likely_affected": ["options.underwriter_email"],
+    "files": [
+      {
+        "filename": "extractors/submission/underwriter.py",
+        "status": "modified",
+        "additions": 9,
+        "deletions": 2,
+        "patch": "@@ -15,4 +15,11 @@ def find_underwriter_email(headers: dict, body: str) -> str:\n-    if 'X-Original-To' in headers:\n-        return headers['X-Original-To']\n+    # Shared mailbox routing: the X-Original-To is the shared mailbox itself,\n+    # not the underwriter. Prefer the X-Forwarded-For header when present.\n+    if 'X-Forwarded-For' in headers:\n+        return headers['X-Forwarded-For']\n+    if 'X-Original-To' in headers:\n+        candidate = headers['X-Original-To']\n+        if not is_shared_mailbox(candidate):\n+            return candidate\n     return search_body_for_email(body)"
+      }
+    ]
+  }
+}

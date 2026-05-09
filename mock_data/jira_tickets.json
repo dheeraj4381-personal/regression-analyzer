@@ -1,0 +1,366 @@
+[
+  {
+    "key": "DA-27283",
+    "title": "Client A — facts.company_name turnover not extracted from EML, MKPT and PDF",
+    "description": "Insured company name failing to extract on long-form turnover signatures. Affects Indigenous Submissions across UK book.",
+    "priority": "Highest",
+    "status": "In Beta",
+    "assignee": "alex.morgan",
+    "tenants": ["Client A"],
+    "fields": ["facts.company_name"],
+    "story_points": 5,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4501",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-22T10:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-04-25T14:30:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-04-30T11:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T09:15:00"}
+    ]
+  },
+  {
+    "key": "DA-26192",
+    "title": "Client A — options.broker_name extracted from footer of the email",
+    "description": "Broker name is being pulled from email signature (Crown & Weller branding in footer) instead of the body content.",
+    "priority": "Highest",
+    "status": "Ready to Verify",
+    "assignee": "noor.patel",
+    "tenants": ["Client A"],
+    "fields": ["options.broker_name"],
+    "story_points": 2,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4523",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-28T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-02T10:30:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-08T16:45:00"}
+    ]
+  },
+  {
+    "key": "DA-28571",
+    "title": "Client A — facts.postal_code not extracted on Beta and Prod environments",
+    "description": "Postal code parser failing on UK formats (e.g. 'M1 1AA', 'EC1N 8LE') after recent regex refactor.",
+    "priority": "Medium",
+    "status": "Selected for Development",
+    "assignee": "river.mitchell",
+    "tenants": ["Client A"],
+    "fields": ["facts.postal_code"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog",                  "transitioned_at": "2026-04-15T12:00:00"},
+      {"status": "Selected for Development", "transitioned_at": "2026-05-05T09:00:00"}
+    ]
+  },
+  {
+    "key": "DA-30273",
+    "title": "Client A — options.underwriter_email / Assigned underwriter not extracted from EML",
+    "description": "Underwriter email column shows blank for emails routed via shared mailbox.",
+    "priority": "Medium",
+    "status": "Ready for Prod",
+    "assignee": "ash.patel",
+    "tenants": ["Client A"],
+    "fields": ["options.underwriter_email"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4517",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-20T10:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-04-23T14:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-04-29T11:30:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-06T15:30:00"},
+      {"status": "Ready for Prod",           "transitioned_at": "2026-05-09T11:00:00"}
+    ]
+  },
+  {
+    "key": "DA-34995",
+    "title": "Client A — missed extraction for options.programme_type in EML",
+    "description": "Programme type field returns '[]' for ~12% of submissions, especially Indigenous packages.",
+    "priority": "High",
+    "status": "Selected for Development",
+    "assignee": "leo.evans",
+    "tenants": ["Client A"],
+    "fields": ["options.programme_type"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog",                  "transitioned_at": "2026-04-10T09:00:00"},
+      {"status": "Selected for Development", "transitioned_at": "2026-05-01T10:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35245",
+    "title": "Client A — missed extraction for facts.year_built",
+    "description": "Year built field not extracted from SOV PDFs for property-heavy submissions.",
+    "priority": "Low",
+    "status": "Selected for Development",
+    "assignee": "iris.kumar",
+    "tenants": ["Client A"],
+    "fields": ["facts.year_built"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog",                  "transitioned_at": "2026-04-05T09:00:00"},
+      {"status": "Selected for Development", "transitioned_at": "2026-05-04T10:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35246",
+    "title": "Client A — missed/incorrect extraction for facts.address",
+    "description": "Street number bleeding into city field on multi-line addresses; affects ~20% of US submissions.",
+    "priority": "Low",
+    "status": "Selected for Development",
+    "assignee": "river.mitchell",
+    "tenants": ["Client A"],
+    "fields": ["facts.address", "facts.city"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog",                  "transitioned_at": "2026-04-12T09:00:00"},
+      {"status": "Selected for Development", "transitioned_at": "2026-05-06T10:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35395",
+    "title": "Client A — incorrect extraction for options.product list (insurance products)",
+    "description": "Coverage products list returns wrong items or wrong count after refactor of LLM prompt for product extraction. Multiple Indigenous packages affected.",
+    "priority": "High",
+    "status": "In Beta",
+    "assignee": "kiran.singh",
+    "tenants": ["Client A"],
+    "fields": ["options.product"],
+    "story_points": 5,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4538",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-25T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-04-29T10:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-05T14:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T13:30:00"}
+    ]
+  },
+  {
+    "key": "DA-35402",
+    "title": "Client A — broker registration number extraction tightening",
+    "description": "Broker registration number occasionally captures the insured's company number instead.",
+    "priority": "Medium",
+    "status": "In Beta",
+    "assignee": "noor.patel",
+    "tenants": ["Client A"],
+    "fields": ["options.broker_registration_number", "options.broker_name"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4541",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-29T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-02T11:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-06T10:30:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T17:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35418",
+    "title": "Client B — facts.company_name capture for shell-company structures",
+    "description": "Captive insurance structures with parent + subsidiary nesting return only the parent.",
+    "priority": "High",
+    "status": "Ready to Verify",
+    "assignee": "alex.morgan",
+    "tenants": ["Client B"],
+    "fields": ["facts.company_name"],
+    "story_points": 5,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4544",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-30T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-03T10:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-09T12:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35450",
+    "title": "Client A — facts.duns_number not populated when not on cover sheet",
+    "description": "DUNS number extraction depends on cover sheet position; needs second-pass scan.",
+    "priority": "Medium",
+    "status": "Backlog",
+    "assignee": "sasha.young",
+    "tenants": ["Client A"],
+    "fields": ["facts.duns_number", "facts.global_ultimate_duns"],
+    "story_points": 2,
+    "sprint": null,
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog", "transitioned_at": "2026-05-01T09:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35462",
+    "title": "Client A — declared_company_description over-truncation",
+    "description": "Long business descriptions truncated mid-sentence on extraction.",
+    "priority": "Low",
+    "status": "In Beta",
+    "assignee": "leo.evans",
+    "tenants": ["Client A"],
+    "fields": ["options.declared_company_description"],
+    "story_points": 2,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4549",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-05-01T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-02T11:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-05T15:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T10:30:00"}
+    ]
+  },
+  {
+    "key": "DA-35471",
+    "title": "Client A — quote_premium '{}' placeholder not resolving on multi-section quotes",
+    "description": "Quote premium dict returns empty when the source has multiple section premiums.",
+    "priority": "Medium",
+    "status": "Ready for Prod",
+    "assignee": "kim.wright",
+    "tenants": ["Client A"],
+    "fields": ["options.quote_details.quote_premium"],
+    "story_points": 3,
+    "sprint": "Sprint 143",
+    "pr_url": "https://github.com/example-co/extractors/pull/4486",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-08T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-04-12T11:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-04-22T15:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-04-29T10:30:00"},
+      {"status": "Ready for Prod",           "transitioned_at": "2026-05-07T11:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35488",
+    "title": "Client C — facts.application_country defaulting to 'GB' when blank",
+    "description": "Application country falls back to GB when no country signal is found in document.",
+    "priority": "Low",
+    "status": "Selected for Development",
+    "assignee": "kiran.singh",
+    "tenants": ["Client C"],
+    "fields": ["facts.application_country", "facts.country"],
+    "story_points": 2,
+    "sprint": "Sprint 144",
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog",                  "transitioned_at": "2026-04-25T09:00:00"},
+      {"status": "Selected for Development", "transitioned_at": "2026-05-07T10:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35501",
+    "title": "Client A — policy_inception_date timezone shift on PDFs",
+    "description": "Policy inception date occasionally off by one day for PDFs in non-UTC timezones.",
+    "priority": "High",
+    "status": "In Beta",
+    "assignee": "jordan.carter",
+    "tenants": ["Client A"],
+    "fields": ["options.policy_inception_date", "options.end_date"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4551",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-30T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-03T11:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-06T15:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T16:30:00"}
+    ]
+  },
+  {
+    "key": "DA-35513",
+    "title": "Cross-tenant — LLM prompt refactor for product list extraction",
+    "description": "Refactor the prompt template for `options.product` extraction to be more selective. Affects all clients that use the product field.",
+    "priority": "Highest",
+    "status": "In Beta",
+    "assignee": "kiran.singh",
+    "tenants": ["Client A", "Client B", "Client C"],
+    "fields": ["options.product"],
+    "story_points": 5,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4555",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-05-01T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-04T10:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-07T14:30:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T18:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35522",
+    "title": "Client B — broker_name extraction for non-traditional broker formats",
+    "description": "Broker names with ampersands and Roman numerals (e.g. 'Smith & Co III Ltd') failing.",
+    "priority": "Medium",
+    "status": "In Beta",
+    "assignee": "noor.patel",
+    "tenants": ["Client B"],
+    "fields": ["options.broker_name"],
+    "story_points": 3,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4558",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-05-02T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-04T10:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-07T15:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T17:30:00"}
+    ]
+  },
+  {
+    "key": "DA-35530",
+    "title": "Cross-tenant — entity resolver bump to v2 for company-name disambiguation",
+    "description": "Switch the entity-resolution model from v1 to v2 for company_name. Expected accuracy lift; staged via flag.",
+    "priority": "High",
+    "status": "In Beta",
+    "assignee": "alex.morgan",
+    "tenants": ["Client A", "Client B"],
+    "fields": ["facts.company_name", "options.declared_company_name"],
+    "story_points": 5,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4561",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-04-29T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-02T11:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-06T16:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T14:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35540",
+    "title": "Client A — currency code defaulting issues",
+    "description": "facts.premium_currency defaults to GBP when no currency is found, masking missing data.",
+    "priority": "Low",
+    "status": "Backlog",
+    "assignee": "kim.wright",
+    "tenants": ["Client A"],
+    "fields": ["facts.premium_currency"],
+    "story_points": 2,
+    "sprint": null,
+    "pr_url": null,
+    "status_history": [
+      {"status": "Backlog", "transitioned_at": "2026-05-04T09:00:00"}
+    ]
+  },
+  {
+    "key": "DA-35555",
+    "title": "Cross-tenant — document_date_time parsing for non-standard formats",
+    "description": "Document timestamps in '14h30' or '14.30' formats not parsing correctly.",
+    "priority": "Medium",
+    "status": "In Beta",
+    "assignee": "leo.evans",
+    "tenants": ["Client A", "Client C"],
+    "fields": ["options.document_date_time", "options.document_date"],
+    "story_points": 2,
+    "sprint": "Sprint 144",
+    "pr_url": "https://github.com/example-co/extractors/pull/4566",
+    "status_history": [
+      {"status": "Selected for Development", "transitioned_at": "2026-05-03T09:00:00"},
+      {"status": "In Progress",              "transitioned_at": "2026-05-05T10:00:00"},
+      {"status": "Ready to Verify",          "transitioned_at": "2026-05-07T16:00:00"},
+      {"status": "In Beta",                  "transitioned_at": "2026-05-08T15:30:00"}
+    ]
+  }
+]
